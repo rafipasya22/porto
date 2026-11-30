@@ -1,13 +1,6 @@
-
 <script setup lang="ts">
 import Nav from "../components/Nav.vue";
-import {
-  computed,
-  onMounted,
-  ref,
-  type Directive,
-  onBeforeUnmount,
-} from "vue";
+import { computed, onMounted, ref, type Directive, onBeforeUnmount } from "vue";
 import { activeSection } from "../composable/active.ts";
 import { RouterLink } from "vue-router";
 import { localizedProjects as projects } from "../composable/useProjects.ts";
@@ -305,7 +298,7 @@ onBeforeUnmount(() => {
               :aria-label="`View ${p.title}`"
               :class="[
                 'group relative block md:col-span-7 overflow-hidden rounded-xl bg-[#191919] border border-white/10',
-                p.images?.length > 1
+                (p.images?.length ?? 0) > 1
                   ? 'aspect-[4/3] md:aspect-[5/4]'
                   : 'aspect-[16/10] md:aspect-[16/8]',
                 i % 2 === 0 ? 'md:order-1' : 'md:order-2',
@@ -435,9 +428,7 @@ onBeforeUnmount(() => {
                 class="relative w-full flex items-center justify-between gap-5 px-5 py-6 text-left cursor-pointer group"
               >
                 <div class="flex items-center gap-5">
-                  <span class="text-xs text-red-500 space-grotesk-text">
-                    0{{ gi + 1 }}
-                  </span>
+                  <span class="text-xs text-red-500 space-grotesk-text"> 0{{ gi + 1 }} </span>
 
                   <h3
                     class="text-lg sm:text-xl font-semibold space-grotesk-text transition-colors duration-300"
@@ -696,11 +687,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <iframe
-            :src="preview.src"
-            :title="preview.title"
-            class="flex-1 w-full bg-white"
-          ></iframe>
+          <iframe :src="preview.src" :title="preview.title" class="flex-1 w-full bg-white"></iframe>
         </div>
       </div>
     </Transition>
