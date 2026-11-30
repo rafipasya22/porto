@@ -1,28 +1,20 @@
+
 <script setup lang="ts">
 import Nav from "../components/Nav.vue";
-
-import { computed, onMounted, ref, type Directive } from "vue";
-
+import {
+  computed,
+  onMounted,
+  ref,
+  type Directive,
+  onBeforeUnmount,
+} from "vue";
 import { activeSection } from "../composable/active.ts";
-
 import { RouterLink } from "vue-router";
-
 import { localizedProjects as projects } from "../composable/useProjects.ts";
-
 import { t } from "../composable/i18n.ts";
 
-import { onBeforeUnmount } from "vue";
-
-import { unref } from "vue";
-
-const workIndex = ref(0);
-
-let wheelLock = 0;
-
 const stage = ref<0 | 1>(0);
-
 const openGroup = ref<number | null>(null);
-
 const preview = ref<{ title: string; src: string } | null>(null);
 
 const observers = new WeakMap<HTMLElement, IntersectionObserver>();
@@ -30,7 +22,6 @@ const observers = new WeakMap<HTMLElement, IntersectionObserver>();
 const vReveal: Directive<HTMLElement, number | undefined> = {
   beforeMount(el, binding) {
     el.classList.add("reveal");
-
     el.style.transitionDelay = `${binding.value ?? 0}ms`;
   },
 
@@ -40,38 +31,30 @@ const vReveal: Directive<HTMLElement, number | undefined> = {
         if (!entry?.isIntersecting) return;
 
         el.classList.add("reveal-in");
-
         io.disconnect();
       },
-
       { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
     );
 
     io.observe(el);
-
     observers.set(el, io);
   },
 
   unmounted(el) {
     observers.get(el)?.disconnect();
-
     observers.delete(el);
   },
 };
 
 function splitLabel(label: string) {
   const [num, ...rest] = label.split(" / ");
-
   return { num, rest: rest.join(" / ") };
 }
 
 const labels = computed(() => ({
   work: splitLabel(t.value.work.label),
-
   experience: splitLabel(t.value.experience.label),
-
   stack: splitLabel(t.value.stack.label),
-
   contact: splitLabel(t.value.contact.label),
 }));
 
@@ -93,20 +76,15 @@ function toggleGroup(i: number) {
 
 const publications = [
   {
-    waktu: "2025",
-
+    waktu: "2026",
     title:
       "Implementation of Steganography Encryption and Decryption Methods on Digital Images in Web-Based Applications · Jurnal Processor",
-
     desc: "Reyhan Mochamad Fabian, Yosua Adriel Tamba, Muhammad Rifki Lathif, Muhamad Rafi Pasya Martadisastra, dkk.",
   },
-
   {
     waktu: "2024",
-
     title:
       "Pengembangan Model Pohon Keputusan untuk Menentukan Jurusan Pada SMA Menggunakan Bahasa C++ · JTEKSIS",
-
     desc: "Rangga Ali Mustofa, Muhamad Rafi Pasya Martadisastra, dkk",
   },
 ];
@@ -114,29 +92,24 @@ const publications = [
 const groups = computed(() => [
   {
     title: "Internships and Organization Experience",
-
     items: t.value.experiences.map((e) => ({
       waktu: e.waktu,
-
       title: `${e.pos} · ${e.company}`,
-
       desc: e.desc,
     })),
   },
-
   {
     title: "Certifications",
-
     items: t.value.certificates.map((c) => ({
       waktu: `${c.DateStart} - ${c.DateEnd}`,
-
       title: `${c.Title}`,
-
       desc: `${c.Issuer}`,
     })),
   },
-
-  { title: "Publications", items: publications },
+  {
+    title: "Publications",
+    items: publications,
+  },
 ]);
 
 const scroller = ref<HTMLElement | null>(null);
@@ -144,13 +117,16 @@ const scroller = ref<HTMLElement | null>(null);
 const sectionIds = ["home", "work", "experience", "stack", "contact"];
 
 const skill = [
-  { group: "Frontend / Mobile", items: ["HTML & CSS", "Vue.js", "React Native", "TypeScript"] },
-
-  { group: "Backend & Data", items: ["Python", "FastAPI", "SQL", "PostgreSQL", "Supabase"] },
-
+  {
+    group: "Frontend / Mobile",
+    items: ["HTML & CSS", "Vue.js", "React Native", "TypeScript"],
+  },
+  {
+    group: "Backend & Data",
+    items: ["Python", "FastAPI", "SQL", "PostgreSQL", "Supabase"],
+  },
   {
     group: "AI, Embedded & Tools",
-
     items: ["TensorFlow/Keras", "C++", "Arduino/ESP32", "Docker", "Git"],
   },
 ];
@@ -158,36 +134,29 @@ const skill = [
 const contacts = computed(() => [
   {
     icon: "fa-solid fa-envelope",
-
     label: "rafipas101@gmail.com",
-
     href: "mailto:rafipas101@gmail.com",
   },
-
   {
     icon: "fa-brands fa-linkedin",
-
     label: "LinkedIn",
-
     href: "https://www.linkedin.com/in/muhamadrafipasya",
   },
-
-  { icon: "fa-brands fa-github", label: "GitHub", href: "https://github.com/rafipasya22/" },
-
+  {
+    icon: "fa-brands fa-github",
+    label: "GitHub",
+    href: "https://github.com/rafipasya22/",
+  },
   {
     icon: "fa-solid fa-file-pdf",
-
     label: t.value.contact.resume,
-
     href: "/cv.pdf",
-
     preview: "/cv.pdf",
   },
 ]);
 
 function updateActive() {
   const el = scroller.value;
-
   if (!el) return;
 
   const line = el.getBoundingClientRect().top + el.clientHeight * 0.4;
@@ -196,94 +165,25 @@ function updateActive() {
 
   for (const id of sectionIds) {
     const s = document.getElementById(id);
-
     if (s && s.getBoundingClientRect().top <= line) current = id;
   }
 
-  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) current = sectionIds.at(-1)!;
+  if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) {
+    current = sectionIds.at(-1)!;
+  }
 
   activeSection.value = current;
-
   stage.value = el.scrollTop > 100 ? 1 : 0;
-}
-
-function stepWork(dir: 1 | -1) {
-  workIndex.value += dir;
-
-  wheelLock = Date.now() + 700;
-}
-
-function handleWork(e: WheelEvent, el: HTMLElement): boolean {
-  // Mobile projects are displayed as a vertical list, not a horizontal carousel.
-  if (window.matchMedia("(max-width: 767px)").matches) return false;
-
-  const work = document.getElementById("work");
-
-  if (!work) return false;
-
-  const total = unref(projects).length;
-
-  const down = e.deltaY > 0;
-
-  const top = work.getBoundingClientRect().top - el.getBoundingClientRect().top;
-
-  const h = el.clientHeight;
-
-  if (Date.now() < wheelLock && Math.abs(top) < h) return true;
-
-  if (Math.abs(top) < 6) {
-    if (down && workIndex.value < total - 1) return (stepWork(1), true);
-
-    if (!down && workIndex.value > 0) return (stepWork(-1), true);
-
-    return false;
-  }
-
-  if (down && top > 6 && top < h * 0.6) {
-    workIndex.value = 0;
-
-    wheelLock = Date.now() + 800;
-
-    el.scrollTo({ top: el.scrollTop + top, behavior: "smooth" });
-
-    return true;
-  }
-
-  if (!down && top < -6 && top > -h * 0.6) {
-    workIndex.value = total - 1;
-
-    wheelLock = Date.now() + 800;
-
-    el.scrollTo({ top: el.scrollTop + top, behavior: "smooth" });
-
-    return true;
-  }
-
-  return false;
-}
-
-function onWheel(e: WheelEvent) {
-  const el = scroller.value;
-
-  if (!el) return;
-
-  if (handleWork(e, el)) e.preventDefault();
 }
 
 onMounted(() => {
   updateActive();
-
   toggleGroup(0);
-
   window.addEventListener("keydown", onKey);
-
-  scroller.value!.addEventListener("wheel", onWheel, { passive: false });
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKey);
-
-  scroller.value?.removeEventListener("wheel", onWheel);
 });
 </script>
 
@@ -296,169 +196,132 @@ onBeforeUnmount(() => {
       @scroll.passive="updateActive"
       class="w-full flex-1 min-h-0 scroll-smooth scrollbar-custom z-10 overflow-y-auto"
     >
-      <section
-        id="home"
-        class="relative min-h-[100svh] md:h-screen w-full overflow-hidden"
-        style="
-          background: #242424;
-          background:
-            linear-gradient(
-              to bottom,
-              rgba(36, 36, 36, 0) 65%,
-              rgba(36, 36, 36, 0.65) 85%,
-              #242424 100%
-            ),
-            linear-gradient(
-              134deg,
-              rgba(36, 36, 36, 1) 11%,
-              rgba(36, 36, 36, 1) 28%,
-              rgba(102, 16, 16, 1) 51%,
-              rgba(36, 36, 36, 1) 84%,
-              rgba(36, 36, 36, 1) 95%
-            );
-        "
-      >
-        <div class="hidden md:flex absolute inset-0 flex-col justify-center items-start gap-3 px-5">
-          <div
-            v-reveal="0"
-            class="flex flex-row flex-wrap justify-start items-center gap-x-2 gap-y-1"
-          >
-            <template v-for="(tag, i) in t.tags" :key="tag">
-              <span v-if="i" class="text-xs text-gray-500"> · </span>
+      <section id="home" class="relative min-h-[100svh] w-full overflow-hidden bg-[#242424]">
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="
+            background:
+              radial-gradient(ellipse at 80% 45%, rgba(115, 25, 25, 0.3) 0%, transparent 45%),
+              radial-gradient(ellipse at 5% 10%, rgba(100, 30, 30, 0.12) 0%, transparent 40%);
+          "
+        ></div>
 
-              <span
-                v-if="i === t.tags.length - 1"
-                class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-400"
+        <div
+          class="relative z-10 max-w-[1440px] min-h-[100svh] mx-auto px-6 sm:px-10 md:px-14 lg:px-20 flex flex-col justify-center pt-28 pb-12 md:pt-32 md:pb-16"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="md:col-span-12 flex flex-col items-start">
+              <div v-reveal="100" class="flex items-center gap-3 mb-7">
+                <span class="w-8 h-px bg-red-500"></span>
+                <span
+                  class="text-xs sm:text-sm text-red-400 tracking-[0.2em] space-grotesk-text uppercase"
+                >
+                  {{ t.hero.eyebrow }}
+                </span>
+              </div>
+
+              <h1
+                v-reveal="200"
+                class="w-full text-[clamp(2.5rem,6vw,4rem)] text-white font-bold leading-[1.05] tracking-[-0.045em] space-grotesk-text"
               >
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                {{ tag }}
-              </span>
+                {{ t.hero.title }}
+                <span class="text-red-500">.</span>
+              </h1>
 
-              <span v-else class="text-xs text-red-500 space-grotesk-text">
-                {{ tag }}
-              </span>
-            </template>
-          </div>
-
-          <div
-            v-reveal="100"
-            class="w-full md:w-3/4 text-3xl sm:text-4xl text-white font-bold space-grotesk-text leading-tight"
-          >
-            {{ t.hero.title }}
-          </div>
-
-          <div
-            v-reveal="200"
-            class="w-full md:w-1/2 max-w-2xl text-base sm:text-lg md:text-sm text-gray-300 space-grotesk-text leading-relaxed"
-          >
-            {{ t.hero.subtitle }}
-          </div>
-
-          <div v-reveal="300" class="flex flex-row justify-start items-center gap-4">
-            <a
-              href="#work"
-              class="bg-red-500 text-white py-2 px-4 rounded hover:bg-red-600 transition-colors duration-300 space-grotesk-text cursor-pointer"
-            >
-              {{ t.hero.viewWork }}
-            </a>
-
-            <a
-              href="/cv.pdf"
-              @click.prevent="openPreview(t.hero.resume, '/cv.pdf')"
-              class="bg-gray-700 text-red-500 py-2 px-4 rounded hover:bg-gray-600 transition-colors duration-300 space-grotesk-text cursor-pointer"
-            >
-              {{ t.hero.resume }}
-            </a>
-          </div>
-        </div>
-
-        <div class="md:hidden relative min-h-[100svh] flex items-center overflow-hidden">
-          <div
-            class="absolute top-0 right-0 w-[75vw] h-[75vw] max-w-[600px] max-h-[600px] rounded-full bg-red-900/10 blur-[100px] pointer-events-none"
-          ></div>
-
-          <div
-            class="relative z-10 w-full flex flex-col justify-center items-start px-6 pt-28 pb-20"
-          >
-            <div v-reveal="0" class="flex flex-wrap items-center gap-x-2 gap-y-2 mb-6">
-              <template v-for="(tag, i) in t.tags" :key="tag">
-                <span v-if="i" class="text-red-500 text-xs">·</span>
-                <span class="text-red-500 text-xs space-grotesk-text">{{ tag }}</span>
-              </template>
-            </div>
-
-            <h1
-              v-reveal="100"
-              class="w-full text-[clamp(2.5rem,10vw,5rem)] text-white font-bold leading-[1.08] tracking-tight space-grotesk-text"
-            >
-              {{ t.hero.title }}
-            </h1>
-
-            <p
-              v-reveal="200"
-              class="w-full max-w-xl mt-6 text-base sm:text-lg text-gray-300 leading-relaxed space-grotesk-text"
-            >
-              {{ t.hero.subtitle }}
-            </p>
-
-            <div v-reveal="300" class="w-full flex flex-wrap items-center gap-3 mt-8">
-              <a
-                href="#work"
-                class="inline-flex items-center justify-center bg-red-500 text-white py-3 px-5 rounded-lg hover:bg-red-600 transition-colors duration-300 space-grotesk-text"
+              <p
+                v-reveal="300"
+                class="max-w-3xl mt-7 text-xs sm:text-xs md:text-xs text-gray-400 leading-[1.9] space-grotesk-text"
               >
-                {{ t.hero.viewWork }}
-              </a>
+                {{ t.hero.subtitle }}
+              </p>
 
-              <a
-                href="/cv.pdf"
-                @click.prevent="openPreview(t.hero.resume, '/cv.pdf')"
-                class="inline-flex items-center justify-center bg-white/5 border border-white/10 text-gray-200 py-3 px-5 rounded-lg hover:bg-white/10 transition-colors duration-300 space-grotesk-text"
+              <div v-reveal="400" class="flex flex-wrap items-center gap-3 mt-9">
+                <a
+                  href="#work"
+                  class="inline-flex items-center gap-3 bg-red-500 text-white px-6 py-3.5 rounded-lg text-sm font-medium hover:bg-red-600 hover:-translate-y-1 transition-all duration-300 space-grotesk-text"
+                >
+                  {{ t.hero.viewWork }}
+                  <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+
+                <a
+                  href="/cv.pdf"
+                  @click.prevent="openPreview(t.hero.resume, '/cv.pdf')"
+                  class="inline-flex items-center gap-3 border border-white/15 text-gray-200 px-6 py-3.5 rounded-lg text-sm hover:bg-white/5 hover:border-white/30 transition-all duration-300 space-grotesk-text"
+                >
+                  {{ t.hero.resume }}
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
+
+              <div
+                v-reveal="500"
+                class="flex flex-wrap items-center gap-x-6 gap-y-4 mt-10 pt-7 border-t border-white/10 w-full"
               >
-                {{ t.hero.resume }}
-              </a>
+                <a
+                  v-for="c in contacts"
+                  :key="c.label"
+                  :href="c.href"
+                  @click="c.preview && ($event.preventDefault(), openPreview(c.label, c.preview))"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-xs sm:text-sm text-gray-500 hover:text-red-400 transition-colors duration-300 space-grotesk-text"
+                >
+                  <i :class="c.icon"></i>
+                  {{ c.label }}
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        id="work"
-        class="w-full min-h-screen h-fit md:h-screen flex flex-col gap-8 pt-20 pb-16 px-5 sm:px-8 md:px-10"
-      >
-        <div v-reveal class="flex flex-row items-end justify-between">
-          <div class="flex flex-col gap-2">
-            <div class="text-sm text-gray-400 space-grotesk-text">
-              <span class="text-red-500">{{ labels.work.num }}</span>
-              / {{ labels.work.rest }}
-            </div>
-
-            <h2 class="text-2xl md:text-2xl text-white font-bold space-grotesk-text">
-              {{ t.work.title }}
-            </h2>
+      <section id="work" class="w-full flex flex-col gap-14 pt-24 pb-24 px-5 sm:px-8 md:px-10">
+        <div v-reveal class="flex flex-col gap-4">
+          <div class="text-sm text-gray-400 space-grotesk-text">
+            <span class="text-red-500">{{ labels.work.num }}</span>
+            / {{ labels.work.rest }}
           </div>
 
-          <div class="hidden md:block text-sm text-gray-400 space-grotesk-text">
-            {{ workIndex + 1 }} / {{ projects.length }}
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <h2
+              class="text-xl sm:text-2xl md:text-4xl text-white font-bold tracking-tight space-grotesk-text"
+            >
+              {{ t.work.title }}<span class="text-red-500">.</span>
+            </h2>
           </div>
         </div>
 
-        <div class="md:hidden flex flex-col gap-8">
+        <div class="flex flex-col">
           <article
             v-for="(p, i) in projects"
-            :key="`mobile-${p.title}`"
-            v-reveal="i * 100"
-            class="w-full overflow-hidden rounded-xl border border-white/10 bg-[#2b2b2b]"
+            :key="p.slug"
+            v-reveal="i * 120"
+            class="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-12 items-center py-10 md:py-16 px-10 border-t border-white/10"
           >
-            <div
-              class="relative w-full min-h-[220px] bg-[#1e1e1e] flex items-center justify-center overflow-hidden p-5"
+            <RouterLink
+              :to="{ name: 'project', params: { slug: p.slug } }"
+              :aria-label="`View ${p.title}`"
+              :class="[
+                'group relative block md:col-span-7 overflow-hidden rounded-xl bg-[#191919] border border-white/10',
+                p.images?.length > 1
+                  ? 'aspect-[4/3] md:aspect-[5/4]'
+                  : 'aspect-[16/10] md:aspect-[16/8]',
+                i % 2 === 0 ? 'md:order-1' : 'md:order-2',
+              ]"
             >
-              <div v-if="p.images?.length" class="w-full flex justify-center items-center gap-3">
+              <div
+                v-if="p.images?.length"
+                class="absolute inset-0 flex items-center justify-center gap-3 sm:gap-6 p-5 sm:p-8 bg-gradient-to-br from-[#292020] to-[#171717]"
+              >
                 <img
                   v-for="(img, index) in p.images"
                   :key="index"
                   :src="img"
                   :alt="`${p.title} screenshot ${index + 1}`"
-                  class="w-1/2 max-w-[180px] max-h-[300px] aspect-[9/19.5] object-contain rounded-lg shadow-xl"
+                  class="w-1/2 max-h-full max-w-[260px] object-contain rounded-lg shadow-xl transition-transform duration-700"
+                  :class="index === 0 ? 'group-hover:-translate-y-2' : 'group-hover:translate-y-2'"
                 />
               </div>
 
@@ -466,229 +329,185 @@ onBeforeUnmount(() => {
                 v-else-if="p.image"
                 :src="p.image"
                 :alt="p.title"
-                class="w-full h-auto max-h-[350px] object-contain rounded-lg"
+                class="absolute inset-0 w-full h-full object-contain p-3 sm:p-5 transition-transform duration-700 group-hover:scale-[1.04]"
               />
 
               <div
                 v-else
-                class="w-full min-h-[200px] rounded-lg bg-red-950/50 border border-red-900/50 flex items-center justify-center text-sm text-red-200 text-center px-4"
+                class="absolute inset-0 flex items-center justify-center text-gray-500 text-sm"
               >
                 {{ p.imageLabel }}
               </div>
-            </div>
 
-            <div class="w-full flex flex-col items-start gap-4 p-5">
-              <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <template v-for="(tag, ti) in p.tags" :key="tag">
-                  <span v-if="ti" class="text-xs text-red-500 space-grotesk-text">·</span>
+              <div
+                class="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-white text-black flex items-center justify-center opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+              >
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </RouterLink>
 
-                  <span class="text-xs text-red-500 space-grotesk-text">
-                    {{ tag }}
-                  </span>
-                </template>
+            <div
+              :class="[
+                'md:col-span-5 flex flex-col items-start gap-6',
+                i % 2 === 0 ? 'md:order-2' : 'md:order-1',
+              ]"
+            >
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-red-500 font-medium space-grotesk-text">
+                  {{ String(i + 1).padStart(2, "0") }}
+                </span>
+                <span class="w-8 h-px bg-white/20"></span>
+                <span class="text-xs text-gray-500 uppercase tracking-[0.15em] space-grotesk-text">
+                  {{ t.work.selected }}
+                </span>
               </div>
 
               <h3
-                class="w-full text-xl sm:text-2xl text-white font-bold leading-snug break-words space-grotesk-text"
+                class="text-lg sm:text-xl md:text-2xl font-bold text-white leading-tight tracking-tight space-grotesk-text transition-colors duration-300 group-hover:text-red-400"
               >
                 {{ p.title }}
               </h3>
 
-              <p
-                class="w-full text-sm sm:text-base text-gray-300 leading-relaxed space-grotesk-text"
-              >
+              <p class="text-xs sm:text-sm text-gray-400 leading-relaxed space-grotesk-text">
                 {{ p.overview }}
               </p>
 
-              <RouterLink
-                class="group inline-flex items-center text-red-500 gap-2 space-grotesk-text hover:text-red-500 transition-colors duration-300 mt-1"
-                :to="{ name: 'project', params: { slug: p.slug } }"
-              >
-                {{ t.work.open }}
-
+              <div class="flex flex-wrap gap-x-4 gap-y-2">
                 <span
-                  class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1"
+                  v-for="s in p.stack"
+                  :key="s"
+                  class="text-xs text-gray-300 space-grotesk-text"
                 >
-                  arrow_right_alt
+                  {{ s }}
                 </span>
-              </RouterLink>
+              </div>
+
+              <div class="flex items-center gap-6 pt-2">
+                <RouterLink
+                  :to="{ name: 'project', params: { slug: p.slug } }"
+                  class="group/link inline-flex items-center gap-2 text-sm text-white border-b border-red-500 pb-1 hover:text-red-400 transition-colors space-grotesk-text"
+                >
+                  {{ t.work.open }}
+                  <i
+                    class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover/link:translate-x-1"
+                  ></i>
+                </RouterLink>
+
+                <a
+                  v-if="p.links.demo"
+                  :href="p.links.demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors space-grotesk-text"
+                >
+                  {{ t.work.liveDemo }}
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+              </div>
             </div>
           </article>
         </div>
-
-        <div class="hidden md:flex md:flex-1 md:min-h-0 md:flex-col md:overflow-hidden">
-          <div class="flex-1 min-h-0 overflow-hidden">
-            <div
-              class="flex h-full transition-transform duration-700 ease-in-out"
-              :style="{ transform: `translateX(-${workIndex * 100}%)` }"
-            >
-              <div
-                v-for="(p, i) in projects"
-                :key="p.title"
-                class="w-full h-full shrink-0 flex items-center gap-5 transition-opacity duration-700 ease-in-out"
-                :class="[
-                  i % 2 === 0 ? 'flex-row' : 'flex-row-reverse',
-                  workIndex === i ? 'opacity-100' : 'opacity-20',
-                ]"
-              >
-                <div
-                  class="w-full md:w-1/2 h-full max-h-[60vh] min-h-0 flex items-center justify-center overflow-hidden"
-                >
-                  <div
-                    v-if="p.images?.length"
-                    class="w-full flex justify-center items-center gap-4"
-                  >
-                    <img
-                      v-for="(img, index) in p.images"
-                      :key="index"
-                      :src="img"
-                      :alt="`${p.title} screenshot ${index + 1}`"
-                      class="w-1/2 max-w-[220px] aspect-[9/19.5] object-cover rounded-lg transition-transform duration-300 hover:-translate-y-2"
-                    />
-                  </div>
-
-                  <img
-                    v-else-if="p.image"
-                    :src="p.image"
-                    :alt="p.title"
-                    class="w-full h-full object-contain rounded-lg"
-                  />
-
-                  <div
-                    v-else
-                    class="w-full h-full min-h-[240px] rounded-lg bg-red-800 border border-red-500 flex items-center justify-center text-sm text-red-100 text-center px-4"
-                  >
-                    {{ p.imageLabel }}
-                  </div>
-                </div>
-
-                <div class="w-full md:w-1/2 flex flex-col justify-center items-start gap-3 px-5">
-                  <div class="flex flex-row flex-wrap items-center gap-2">
-                    <template v-for="(tag, ti) in p.tags" :key="tag">
-                      <span v-if="ti" class="text-xs text-red-500 space-grotesk-text">·</span>
-
-                      <span class="text-xs text-red-500 space-grotesk-text">
-                        {{ tag }}
-                      </span>
-                    </template>
-                  </div>
-
-                  <div class="text-3xl text-white w-5/6 font-bold space-grotesk-text">
-                    {{ p.title }}
-                  </div>
-
-                  <div class="text-base text-gray-300 w-full space-grotesk-text">
-                    {{ p.overview }}
-                  </div>
-
-                  <RouterLink
-                    class="group flex flex-row items-center text-red-500 gap-2 space-grotesk-text hover:text-red-500 transition-all duration-300"
-                    :to="{ name: 'project', params: { slug: p.slug } }"
-                  >
-                    {{ t.work.open }}
-
-                    <span
-                      class="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1"
-                    >
-                      arrow_right_alt
-                    </span>
-                  </RouterLink>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-row justify-center gap-2 pt-4">
-            <button
-              v-for="(p, i) in projects"
-              :key="p.title"
-              type="button"
-              @click="workIndex = i"
-              :aria-label="`Show project ${i + 1}: ${p.title}`"
-              class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
-              :class="workIndex === i ? 'w-6 bg-red-500' : 'w-1.5 bg-gray-600'"
-            ></button>
-          </div>
-        </div>
       </section>
 
-      <section
-        id="experience"
-        class="w-full h-fit flex flex-col md:flex-row justify-start items-start gap-8 md:gap-12 py-16 px-5 md:px-10"
-      >
-        <div v-reveal class="w-full md:w-[30%] flex flex-col gap-2">
-          <div class="text-sm text-gray-400 space-grotesk-text">
-            <span class="text-red-500">{{ labels.experience.num }}</span> /
+      <section id="experience" class="w-full py-24 px-5 sm:px-8 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+          <div v-reveal class="md:col-span-4 flex flex-col gap-3">
+            <div class="text-sm text-gray-400 space-grotesk-text">
+              <span class="text-red-500">{{ labels.experience.num }}</span>
+              / {{ labels.experience.rest }}
+            </div>
 
-            {{ labels.experience.rest }}
+            <h2 class="text-3xl md:text-4xl text-white font-bold tracking-tight space-grotesk-text">
+              {{ t.experience.title }}<span class="text-red-500">.</span>
+            </h2>
+
+            <p class="text-sm text-gray-500 leading-relaxed max-w-xs space-grotesk-text mt-2">
+              {{ t.experience.subtitle }}
+            </p>
           </div>
 
-          <h2 class="text-3xl text-white font-bold space-grotesk-text">{{ t.experience.title }}</h2>
-        </div>
-
-        <div class="w-full md:w-[70%] flex flex-col gap-3">
-          <div v-for="(g, gi) in groups" :key="g.title" v-reveal="gi * 120" class="group/item">
-            <button
-              type="button"
-              @click="toggleGroup(gi)"
-              :aria-expanded="openGroup === gi"
-              class="relative w-full flex flex-row items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer group"
-            >
-              <h3
-                class="text-xl font-bold space-grotesk-text group-hover:text-red-500 transition-colors duration-300"
-                :class="openGroup === gi ? 'text-red-500' : 'text-white'"
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <div v-for="(g, gi) in groups" :key="g.title" v-reveal="gi * 120" class="group/item">
+              <button
+                type="button"
+                @click="toggleGroup(gi)"
+                :aria-expanded="openGroup === gi"
+                class="relative w-full flex items-center justify-between gap-5 px-5 py-6 text-left cursor-pointer group"
               >
-                {{ g.title }}
-              </h3>
+                <div class="flex items-center gap-5">
+                  <span class="text-xs text-red-500 space-grotesk-text">
+                    0{{ gi + 1 }}
+                  </span>
 
-              <span
-                class="material-symbols-outlined text-red-500 transition-transform duration-300"
-                :class="openGroup === gi ? 'rotate-180' : ''"
-              >
-                keyboard_arrow_down
-              </span>
-
-              <span
-                class="absolute bottom-0 left-0 h-px w-full bg-red-500 origin-left transition-transform duration-500 ease-in-out group-hover:scale-x-100"
-                :class="openGroup === gi ? 'scale-x-100' : 'scale-x-0'"
-              ></span>
-            </button>
-
-            <div
-              class="grid transition-[grid-template-rows] duration-300 ease-in-out"
-              :class="openGroup === gi ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
-            >
-              <div class="overflow-hidden">
-                <div
-                  v-for="item in g.items"
-                  :key="item.title"
-                  class="flex flex-col gap-1 py-6 px-5"
-                >
-                  <span class="text-sm text-gray-400 space-grotesk-text">{{ item.waktu }}</span>
-
-                  <h4 class="text-lg text-white font-bold space-grotesk-text">{{ item.title }}</h4>
-
-                  <div
-                    v-if="
-                      g.title == 'Certifications' ||
-                      g.title == 'Internships and Organization Experience'
+                  <h3
+                    class="text-lg sm:text-xl font-semibold space-grotesk-text transition-colors duration-300"
+                    :class="
+                      openGroup === gi ? 'text-red-400' : 'text-white group-hover:text-red-400'
                     "
-                    class="flex flex-col justify-start w-full items-start gap-2"
                   >
-                    <p class="text-base text-gray-300 space-grotesk-text">{{ item.desc }}</p>
+                    {{ g.title }}
+                  </h3>
 
-                    <a
-                      :href="`/sertif/${item.title}.pdf`"
-                      @click.prevent="openPreview(item.title, `/sertif/${item.title}.pdf`)"
-                      class="bg-gray-700 text-red-500 py-2 px-4 rounded hover:bg-gray-800 space-grotesk-text cursor-pointer flex flex-row justify-start items-center gap-2"
-                    >
-                      <i class="fa-regular fa-file-lines"></i>
+                  <span class="text-xs text-gray-600">
+                    {{ g.items.length.toString().padStart(2, "0") }}
+                  </span>
+                </div>
 
-                      {{ t.cert.label }}
-                    </a>
+                <span
+                  class="flex items-center justify-center w-5 h-5 shrink-0 transition-transform duration-300 ease-in-out"
+                  :style="{
+                    transform: openGroup === gi ? 'rotate(45deg)' : 'rotate(0deg)',
+                  }"
+                >
+                  <i class="fa-solid fa-plus text-sm text-red-500"></i>
+                </span>
+
+                <span
+                  class="absolute bottom-0 left-0 h-px w-full bg-red-500 origin-left transition-transform duration-500 ease-in-out"
+                  :class="openGroup === gi ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'"
+                ></span>
+              </button>
+
+              <div
+                class="grid transition-[grid-template-rows] duration-300 ease-in-out"
+                :class="openGroup === gi ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+              >
+                <div class="overflow-hidden">
+                  <div
+                    v-for="item in g.items"
+                    :key="item.title"
+                    class="grid grid-cols-1 sm:grid-cols-[130px_1fr] gap-3 sm:gap-6 py-6 px-5 border-b border-white/5"
+                  >
+                    <span class="text-xs text-gray-500 space-grotesk-text pt-1">
+                      {{ item.waktu }}
+                    </span>
+
+                    <div class="flex flex-col items-start gap-3">
+                      <h4
+                        class="text-base sm:text-lg text-white font-semibold leading-snug space-grotesk-text"
+                      >
+                        {{ item.title }}
+                      </h4>
+
+                      <p class="text-sm text-gray-400 leading-relaxed space-grotesk-text">
+                        {{ item.desc }}
+                      </p>
+
+                      <a
+                        v-if="
+                          g.title === 'Certifications' ||
+                          g.title === 'Internships and Organization Experience'
+                        "
+                        :href="`/sertif/${item.title}.pdf`"
+                        @click.prevent="openPreview(item.title, `/sertif/${item.title}.pdf`)"
+                        class="inline-flex items-center gap-2 text-xs text-red-400 hover:text-white transition-colors duration-300 space-grotesk-text"
+                      >
+                        <i class="fa-regular fa-file-pdf"></i>
+                        {{ t.cert.label }}
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                      </a>
+                    </div>
                   </div>
-
-                  <p v-else class="text-base text-gray-300 space-grotesk-text">{{ item.desc }}</p>
                 </div>
               </div>
             </div>
@@ -696,70 +515,142 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section
-        id="stack"
-        class="w-full h-fit flex flex-col md:flex-row justify-start items-start gap-8 md:gap-12 py-16 px-5 md:px-10"
-      >
-        <div v-reveal class="w-full md:w-[30%] flex flex-col gap-2">
-          <div class="text-sm text-gray-400 space-grotesk-text">
-            <span class="text-red-500">{{ labels.stack.num }}</span> / {{ labels.stack.rest }}
+      <section id="stack" class="w-full py-24 px-5 sm:px-8 md:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+          <div v-reveal class="md:col-span-4 flex flex-col gap-3">
+            <div class="text-sm text-gray-400 space-grotesk-text">
+              <span class="text-red-500">{{ labels.stack.num }}</span>
+              / {{ labels.stack.rest }}
+            </div>
+
+            <h2 class="text-3xl md:text-4xl text-white font-bold tracking-tight space-grotesk-text">
+              {{ t.stack.title }}<span class="text-red-500">.</span>
+            </h2>
+
+            <p class="text-sm text-gray-500 leading-relaxed max-w-xs space-grotesk-text mt-2">
+              {{ t.stack.subtitle }}
+            </p>
           </div>
 
-          <h2 class="text-3xl text-white font-bold space-grotesk-text">{{ t.stack.title }}</h2>
-        </div>
+          <div class="md:col-span-8 flex flex-col">
+            <div
+              v-for="(g, gi) in skill"
+              :key="g.group"
+              v-reveal="gi * 120"
+              class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-5 py-8 border-t border-white/10"
+            >
+              <div class="flex items-start gap-4">
+                <span class="text-xs text-red-500 font-medium space-grotesk-text">
+                  0{{ gi + 1 }}
+                </span>
 
-        <div class="w-full md:w-[70%] flex flex-col gap-6">
-          <div
-            v-for="(g, gi) in skill"
-            :key="g.group"
-            v-reveal="gi * 120"
-            class="flex flex-col sm:flex-row sm:items-center gap-3"
-          >
-            <span class="w-44 shrink-0 text-sm text-gray-400 space-grotesk-text">{{
-              g.group
-            }}</span>
+                <h3 class="text-sm text-gray-400 space-grotesk-text">
+                  {{ g.group }}
+                </h3>
+              </div>
 
-            <div class="flex flex-row flex-wrap gap-2">
-              <span
-                v-for="item in g.items"
-                :key="item"
-                class="text-sm text-red-500 border border-gray-500 rounded px-3 py-1 space-grotesk-text transition-colors duration-300 hover:border-red-500 cursor-default"
-              >
-                {{ item }}
-              </span>
+              <div class="flex flex-wrap gap-x-3 gap-y-3">
+                <span
+                  v-for="(item, index) in g.items"
+                  :key="item"
+                  class="text-base sm:text-lg text-gray-200 space-grotesk-text hover:text-red-400 transition-colors duration-300"
+                >
+                  {{ item
+                  }}<span v-if="index !== g.items.length - 1" class="text-gray-700 ml-3">/</span>
+                </span>
+              </div>
             </div>
+
+            <div class="border-t border-white/10"></div>
           </div>
         </div>
       </section>
 
-      <section id="contact" class="w-full h-fit flex flex-col gap-6 py-5 px-5 md:px-10">
-        <div v-reveal class="text-sm text-gray-400 space-grotesk-text">
-          <span class="text-red-500">{{ labels.contact.num }}</span> / {{ labels.contact.rest }}
-        </div>
+      <section
+        id="contact"
+        class="relative w-full overflow-hidden pt-24 pb-10 px-5 sm:px-8 md:px-10"
+      >
+        <div
+          class="absolute right-0 top-10 w-96 h-96 rounded-full pointer-events-none"
+          style="background: radial-gradient(circle, rgba(180, 30, 30, 0.12), transparent 70%)"
+        ></div>
 
-        <h2
-          v-reveal="100"
-          class="text-3xl md:text-5xl text-white font-bold w-full md:w-3/4 leading-tight space-grotesk-text"
-        >
-          {{ t.contact.title }}
-        </h2>
+        <div class="relative z-10 max-w-[1440px] mx-auto">
+          <div class="text-sm text-gray-400 space-grotesk-text">
+            <span class="text-red-500">{{ labels.contact.num }}</span>
+            / {{ labels.contact.rest }}
+          </div>
 
-        <div class="flex flex-row flex-wrap gap-6 text-base">
-          <div v-for="(c, ci) in contacts" :key="c.label" v-reveal="200 + ci * 100">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mt-12">
+            <div class="md:col-span-9 flex flex-col items-start">
+              <h2
+                v-reveal="100"
+                class="text-2xl sm:text-4xl md:text-5xl text-white font-bold leading-[1.08] tracking-tight space-grotesk-text"
+              >
+                {{ t.contact.title }}<span class="text-red-500">.</span>
+              </h2>
+
+              <p
+                v-reveal="200"
+                class="max-w-xl mt-7 text-xs sm:text-xs text-gray-400 leading-relaxed space-grotesk-text"
+              >
+                {{ t.contact.subtitle }}
+              </p>
+
+              <a
+                href="mailto:rafipas101@gmail.com"
+                v-reveal="300"
+                class="group inline-flex items-center gap-4 mt-10 pb-3 border-b border-red-500 text-white hover:text-red-400 transition-colors duration-300 space-grotesk-text"
+              >
+                <span class="text-sm sm:text-base">rafipas101@gmail.com</span>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                ></i>
+              </a>
+            </div>
+
+            <div class="md:col-span-3 flex flex-col gap-5 md:pt-2">
+              <span class="text-xs uppercase tracking-[0.2em] text-gray-500 space-grotesk-text">
+                {{ t.contact.elsewhere }}
+              </span>
+
+              <a
+                v-for="(c, ci) in contacts.filter((c) => !c.href.startsWith('mailto:'))"
+                :key="c.label"
+                :href="c.href"
+                @click="c.preview && ($event.preventDefault(), openPreview(c.label, c.preview))"
+                :target="c.preview ? undefined : '_blank'"
+                :rel="c.preview ? undefined : 'noopener noreferrer'"
+                v-reveal="200 + ci * 100"
+                class="group flex items-center justify-between gap-3 py-3 border-b border-white/10 text-gray-400 hover:text-red-400 transition-colors duration-300 space-grotesk-text"
+              >
+                <span class="flex items-center gap-3 text-sm">
+                  <i :class="c.icon"></i>
+                  {{ c.label }}
+                </span>
+
+                <i
+                  class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-50 group-hover:opacity-100"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <div
+            v-reveal="500"
+            class="mt-28 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-4 text-xs text-gray-500 space-grotesk-text"
+          >
+            <span>© 2026 Rafi Pasya.</span>
+
             <a
-              :href="c.href"
-              @click="c.preview && ($event.preventDefault(), openPreview(c.label, c.preview))"
-              class="text-red-500 underline underline-offset-4 hover:text-red-800 space-grotesk-text flex flex-row justify-start items-center gap-2"
+              href="#home"
+              class="inline-flex items-center gap-2 hover:text-red-400 transition-colors"
             >
-              <i :class="c.icon"></i>
-
-              {{ c.label }}
+              {{ t.contact.backToTop }}
+              <i class="fa-solid fa-arrow-up"></i>
             </a>
           </div>
-        </div>
-
-        <div v-reveal="600" class="text-sm text-gray-400 mt-8 space-grotesk-text">
-          © 2026 Rafi Pasya
         </div>
       </section>
     </div>
@@ -775,7 +666,7 @@ onBeforeUnmount(() => {
         @click.self="closePreview"
       >
         <div
-          class="w-full max-w-4xl h-[85vh] bg-[#242424] border border-red-900 rounded-lg flex flex-col overflow-hidden"
+          class="w-full max-w-4xl h-[85vh] bg-[#242424] border border-red-900 rounded-xl-lg flex flex-col overflow-hidden"
         >
           <div
             class="flex flex-row items-center justify-between gap-4 px-5 py-3 border-b border-gray-700"
@@ -788,10 +679,9 @@ onBeforeUnmount(() => {
               <a
                 :href="preview.src"
                 :download="`${preview.title}.pdf`"
-                class="bg-red-500 text-white py-1.5 px-3 rounded hover:bg-red-600 space-grotesk-text flex flex-row items-center gap-2 text-sm"
+                class="bg-red-500 text-white py-1.5 px-3 rounded-xl hover:bg-red-600 space-grotesk-text flex flex-row items-center gap-2 text-sm"
               >
                 <i class="fa-solid fa-download"></i>
-
                 Download
               </a>
 
@@ -806,7 +696,11 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <iframe :src="preview.src" :title="preview.title" class="flex-1 w-full bg-white"></iframe>
+          <iframe
+            :src="preview.src"
+            :title="preview.title"
+            class="flex-1 w-full bg-white"
+          ></iframe>
         </div>
       </div>
     </Transition>
@@ -826,9 +720,7 @@ onBeforeUnmount(() => {
 
 .reveal {
   opacity: 0;
-
   transform: translateY(24px);
-
   transition:
     opacity 0.7s ease,
     transform 0.7s ease;
@@ -836,16 +728,13 @@ onBeforeUnmount(() => {
 
 .reveal-in {
   opacity: 1;
-
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
-
     transform: none;
-
     transition: none;
   }
 }

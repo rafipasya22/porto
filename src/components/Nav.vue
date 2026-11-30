@@ -1,103 +1,148 @@
-
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from "vue";
 import { activeSection } from "../composable/active";
 import LangSwitch from "./langswitch.vue";
 
-defineProps({
-  stage: Number,
+defineProps<{
+  stage?: number;
+}>();
+
+const isHover = ref(false);
+let hoverTimeout: ReturnType<typeof setTimeout> | null = null;
+
+function handleMouseMove(event: MouseEvent) {
+  if (event.clientY <= window.innerHeight * 0.2) {
+    if (hoverTimeout) {
+      clearTimeout(hoverTimeout);
+      hoverTimeout = null;
+    }
+
+    isHover.value = true;
+  } else if (!hoverTimeout && isHover.value) {
+    hoverTimeout = setTimeout(() => {
+      isHover.value = false;
+      hoverTimeout = null;
+    }, 2000);
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("mousemove", handleMouseMove);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("mousemove", handleMouseMove);
+
+  if (hoverTimeout) {
+    clearTimeout(hoverTimeout);
+  }
 });
 </script>
 
 <template>
-  <div
-    class="
-      fixed bottom-3 left-1/2 -translate-x-1/2
-      z-50 flex w-[calc(100vw-1rem)] max-w-[520px]
-      items-center justify-center
-      transition-all duration-500
-
-      md:absolute md:top-0 md:bottom-auto md:left-0 md:translate-x-0
-      md:h-16 md:w-full md:max-w-none
-      md:justify-between md:px-5 md:py-2
+  <header
+    class="fixed top-0 left-0 z-50 w-full hidden md:flex justify-center px-6 transition-all duration-500"
+    :class="
+      stage === 1 && !isHover
+        ? '-translate-y-full opacity-0 pointer-events-none'
+        : 'translate-y-0 opacity-100'
     "
   >
     <div
-      class="
-        hidden md:block md:whitespace-nowrap
-        text-xl text-white font-bold
-        space-grotesk-text
-        transition-all duration-500 ease
-      "
-      :class="stage === 1 ? '-translate-y-100' : 'translate-y-0'"
-    >
-      Rafi Pasya
-    </div>
-
-    <nav
-      class="
-        flex w-full min-w-0
-        items-center justify-between
-        rounded-[10px] border border-white/10
-        bg-[#A8A8A8]/10 px-4 py-3
-        shadow-lg backdrop-blur-xl
-        transition-all duration-500 ease
-
-        md:w-auto md:max-w-full md:justify-center
-        md:gap-3 md:overflow-visible
-      "
+      class="flex items-center justify-between w-full max-w-[1100px] h-12 px-5 py-7 rounded-b-xl border border-t-0 transition-all duration-500"
       :class="
         stage === 1
-          ? 'md:rounded-[10px] md:border-white/10 md:bg-[#A8A8A8]/10 md:backdrop-blur-sm md:shadow-lg md:p-3'
-          : 'md:rounded-none md:border-transparent md:bg-transparent md:backdrop-blur-none md:shadow-none md:p-0'
+          ? 'bg-[#191919]/85 border-white/10 shadow-lg backdrop-blur-xl'
+          : 'bg-[#242424]/75 border-transparent backdrop-blur-md'
       "
     >
-      <div
-        class="
-          flex min-w-0 flex-1 items-center justify-between
-          gap-2 md:order-2 md:flex-none md:justify-center md:gap-3
-        "
+      <a
+        href="#home"
+        class="shrink-0 text-lg font-bold text-white tracking-tight space-grotesk-text hover:text-red-500 transition-colors duration-300"
       >
+        Rafi Pasya<span class="text-red-500">.</span>
+      </a>
+
+      <nav aria-label="Main navigation" class="flex items-center gap-8">
         <a
           href="#work"
-          class="shrink-0 text-xs sm:text-sm md:text-base text-white hover:text-red-500 space-grotesk-text transition-colors duration-300"
-          :class="activeSection === 'work' ? 'text-red-500' : ''"
+          class="text-xs text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+          :class="{ '!text-red-500': activeSection === 'work' }"
         >
           Work
         </a>
 
         <a
           href="#experience"
-          class="shrink-0 text-xs sm:text-sm md:text-base text-white hover:text-red-500 space-grotesk-text transition-colors duration-300"
-          :class="activeSection === 'experience' ? 'text-red-500' : ''"
+          class="text-xs text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+          :class="{ '!text-red-500': activeSection === 'experience' }"
         >
           Experience
         </a>
 
         <a
           href="#stack"
-          class="shrink-0 text-xs sm:text-sm md:text-base text-white hover:text-red-500 space-grotesk-text transition-colors duration-300"
-          :class="activeSection === 'stack' ? 'text-red-500' : ''"
+          class="text-xs text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+          :class="{ '!text-red-500': activeSection === 'stack' }"
         >
           Stack
         </a>
 
         <a
           href="#contact"
-          class="shrink-0 text-xs sm:text-sm md:text-base text-white hover:text-red-500 space-grotesk-text transition-colors duration-300"
-          :class="activeSection === 'contact' ? 'text-red-500' : ''"
+          class="text-xs text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+          :class="{ '!text-red-500': activeSection === 'contact' }"
         >
           Contact
         </a>
-      </div>
+      </nav>
 
-      <div
-        class="
-          shrink-0 ml-5 pl-4 border-l border-white/20
-          md:order-1 md:ml-0 md:pl-0 md:border-l-0 md:mr-0
-        "
-      >
+      <div class="shrink-0">
         <LangSwitch />
       </div>
-    </nav>
-  </div>
+    </div>
+  </header>
+
+  <nav
+    aria-label="Mobile navigation"
+    class="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 flex items-center w-[calc(100%-1.5rem)] max-w-[480px] gap-2 rounded-xl border border-white/10 bg-[#191919]/90 px-3 py-3 shadow-xl backdrop-blur-xl md:hidden"
+  >
+    <div class="flex flex-1 min-w-0 items-center justify-between gap-1">
+      <a
+        href="#work"
+        class="flex-1 text-center text-[11px] text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+        :class="{ '!text-red-500': activeSection === 'work' }"
+      >
+        Work
+      </a>
+
+      <a
+        href="#experience"
+        class="flex-1 text-center text-[11px] text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+        :class="{ '!text-red-500': activeSection === 'experience' }"
+      >
+        Experience
+      </a>
+
+      <a
+        href="#stack"
+        class="flex-1 text-center text-[11px] text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+        :class="{ '!text-red-500': activeSection === 'stack' }"
+      >
+        Stack
+      </a>
+
+      <a
+        href="#contact"
+        class="flex-1 text-center text-[11px] text-gray-400 hover:text-red-500 space-grotesk-text transition-colors duration-300"
+        :class="{ '!text-red-500': activeSection === 'contact' }"
+      >
+        Contact
+      </a>
+    </div>
+
+    <div class="shrink-0 border-l border-white/15 pl-2">
+      <LangSwitch />
+    </div>
+  </nav>
 </template>

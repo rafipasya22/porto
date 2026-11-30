@@ -68,6 +68,7 @@ export const projects: Project[] = [
     image: "/Orphic.png",
     imageLabel: "/Orphic.png",
     slug: "orphic",
+    video: "/demo_orphic.mp4",
     problem:
       "AI music generators now produce tracks that can be hard to tell apart from human recordings, and there is no simple way for a listener, an artist or a platform to check where a track came from. Detectors also tend to work well only on the generators they were trained on, so they go stale as soon as a new generator appears. Orphic is built around that second issue: it is tested on generators that were not in the training data (82.5% out-of-domain accuracy, against 95.6% in-domain) to show how well the approach holds up.",
     timeline: {

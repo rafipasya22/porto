@@ -12,10 +12,11 @@ const en = {
   tags: ["Computer Engineering", "Bandung", "Open To Work"],
 
   hero: {
-    title: "Software Engineer focused on Full-stack Development.",
+    eyebrow: "Full-stack Development · Web Applications",
+    title: "Building web applications from frontend to backend",
     subtitle:
-      "Computer Engineering graduate specializing in full-stack development, with additional experience in machine learning, IoT, and embedded systems. Built a web application powered by a deep learning model that detects AI-generated music with 95.6% accuracy. Experienced with Python, FastAPI, Vue.js, and Docker, building and deploying applications end to end.",
-    viewWork: "View My Work",
+      "Computer Engineering graduate focused on full-stack web development. Experienced in building and maintaining web applications using Vue.js, Python, and FastAPI, designing REST APIs, and working with SQL databases. I enjoy turning requirements into reliable, well-structured applications through practical problem-solving, debugging, and end-to-end development.",
+    viewWork: "Projects",
     resume: "Download Resume",
   },
 
@@ -34,25 +35,35 @@ const en = {
     label: "01 / Recent Works",
     title: "Recent Projects I've Worked On",
     open: "Open Project",
+    selected: "Selected project",
+    liveDemo: "Live demo",
   },
 
-  cert: { label: "See Certificate" },
+  cert: {
+    label: "See Certificate",
+  },
 
   experience: {
     label: "02 / Activities",
     title: "What I've been up to",
+    subtitle:
+      "A collection of my professional experience, certifications, and academic contributions.",
   },
 
   stack: {
     label: "03 / Stack",
     title: "What I use",
+    subtitle: "Technologies and tools I use to build software, work with data, and explore AI.",
   },
 
   contact: {
     label: "04 / Contact",
-    title:
-      "Open to software engineering opportunities. Let's build something meaningful together.",
+    title: "Open to software engineering opportunities. Let's build something meaningful together",
     resume: "Resume (PDF)",
+    subtitle:
+      "Have a project in mind, an opportunity, or simply want to connect? Feel free to reach out.",
+    elsewhere: "Find me elsewhere",
+    backToTop: "Back to top",
   },
 
   experiences: [
@@ -141,10 +152,11 @@ const id: typeof en = {
   tags: ["Teknik Komputer", "Bandung", "Siap Bekerja"],
 
   hero: {
-    title: "Software Engineer dengan fokus pada Full-stack Development.",
+    eyebrow: "Full-stack Development · Aplikasi Web",
+    title: "Membangun aplikasi web dari frontend hingga backend",
     subtitle:
-      "Lulusan Teknik Komputer dengan fokus pada pengembangan aplikasi full-stack serta pengalaman tambahan di bidang machine learning, IoT, dan embedded systems. Pernah membangun aplikasi web dengan model deep learning untuk mendeteksi musik buatan AI dengan akurasi 95.6%. Berpengalaman menggunakan Python, FastAPI, Vue.js, dan Docker untuk membangun serta men-deploy aplikasi secara end-to-end.",
-    viewWork: "Lihat Proyek Saya",
+      "Lulusan Teknik Komputer dengan fokus pada pengembangan aplikasi web full-stack. Berpengalaman membangun dan memelihara aplikasi menggunakan Vue.js, Python, dan FastAPI, mengembangkan REST API, serta mengelola database SQL. Saya senang menerjemahkan kebutuhan menjadi aplikasi yang terstruktur dan andal melalui pemecahan masalah, debugging, dan pengembangan end-to-end.",
+    viewWork: "Proyek Saya",
     resume: "Unduh CV",
   },
 
@@ -163,16 +175,25 @@ const id: typeof en = {
     label: "01 / Proyek Terbaru",
     title: "Proyek yang Baru Saya Kerjakan",
     open: "Lihat Proyek",
+    selected: "Proyek pilihan",
+    liveDemo: "Demo langsung",
+  },
+
+  cert: {
+    label: "Lihat Sertifikat",
   },
 
   experience: {
     label: "02 / Aktivitas",
     title: "Apa saja yang sudah saya kerjakan",
+    subtitle: "Rangkuman pengalaman profesional, sertifikasi, dan kontribusi akademik saya.",
   },
 
   stack: {
     label: "03 / Teknologi",
     title: "Yang saya pakai",
+    subtitle:
+      "Teknologi dan tools yang saya gunakan untuk membangun aplikasi, mengolah data, dan mengeksplorasi AI.",
   },
 
   contact: {
@@ -180,9 +201,11 @@ const id: typeof en = {
     title:
       "Terbuka untuk peluang di bidang software engineering. Mari bangun sesuatu yang bermakna bersama.",
     resume: "CV (PDF)",
+    subtitle:
+      "Punya ide proyek, peluang kerja sama, atau sekadar ingin terhubung? Jangan ragu untuk menghubungi saya.",
+    elsewhere: "Temukan saya di",
+    backToTop: "Kembali ke atas",
   },
-
-  cert: { label: "Lihat Sertifikat" },
 
   experiences: [
     {
@@ -247,7 +270,7 @@ const id: typeof en = {
   project: {
     back: "Kembali ke Beranda",
     details: "Detail Proyek",
-    demo: "Live Demo",
+    demo: "Demo Langsung",
     github: "Github",
     timeline: "Waktu Pengerjaan",
     stack: "Teknologi",
