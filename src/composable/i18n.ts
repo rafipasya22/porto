@@ -12,23 +12,12 @@ const en = {
   tags: ["Computer Engineering", "Bandung", "Open To Work"],
 
   hero: {
-    eyebrow: "Full-stack Development · Web Applications",
+    eyebrow: "Hi, I'm Rafi Pasya",
     title: "Building web applications from frontend to backend",
     subtitle:
-      "Computer Engineering graduate focused on full-stack web development. Experienced in building and maintaining web applications using Vue.js, Python, and FastAPI, designing REST APIs, and working with SQL databases. I enjoy turning requirements into reliable, well-structured applications through practical problem-solving, debugging, and end-to-end development.",
+      "Computer Engineering graduate (GPA 3.83) focused on full-stack web development. Experienced in building web applications using Vue.js, Python, and FastAPI, designing REST APIs, and working with SQL databases. I enjoy turning requirements into reliable, well-structured applications through practical problem-solving, debugging, and end-to-end development.",
     viewWork: "Projects",
     resume: "Download Resume",
-  },
-
-  hero2: {
-    title: "From sensors to servers to models.",
-    subtitle:
-      "I like building things end to end: reading data from hardware, training models on it, and shipping it as a web app people can actually use.",
-    stats: [
-      { value: "95.6%", label: "AI-music detection accuracy" },
-      { value: "48", label: "robotics & Python modules designed" },
-      { value: "2", label: "internships, end to end builds" },
-    ],
   },
 
   work: {
@@ -152,28 +141,17 @@ const id: typeof en = {
   tags: ["Teknik Komputer", "Bandung", "Siap Bekerja"],
 
   hero: {
-    eyebrow: "Full-stack Development · Aplikasi Web",
+    eyebrow: "Halo, saya Rafi Pasya",
     title: "Membangun aplikasi web dari frontend hingga backend",
     subtitle:
-      "Lulusan Teknik Komputer dengan fokus pada pengembangan aplikasi web full-stack. Berpengalaman membangun dan memelihara aplikasi menggunakan Vue.js, Python, dan FastAPI, mengembangkan REST API, serta mengelola database SQL. Saya senang menerjemahkan kebutuhan menjadi aplikasi yang terstruktur dan andal melalui pemecahan masalah, debugging, dan pengembangan end-to-end.",
+      "Lulusan Teknik Komputer (IPK 3,83) dengan fokus pada pengembangan aplikasi web full-stack. Berpengalaman membangun aplikasi menggunakan Vue.js, Python, dan FastAPI, mengembangkan REST API, serta mengelola database SQL. Saya senang menerjemahkan kebutuhan menjadi aplikasi yang terstruktur dan andal melalui pemecahan masalah, debugging, dan pengembangan end-to-end.",
     viewWork: "Proyek Saya",
     resume: "Unduh CV",
   },
 
-  hero2: {
-    title: "Dari sensor, ke server, sampai model.",
-    subtitle:
-      "Saya suka membangun sesuatu secara end-to-end: membaca data dari hardware, melatih model dengannya, lalu merilisnya sebagai aplikasi web yang benar-benar bisa dipakai.",
-    stats: [
-      { value: "95.6%", label: "akurasi deteksi musik AI" },
-      { value: "48", label: "modul robotika & Python dirancang" },
-      { value: "2", label: "magang, membangun end-to-end" },
-    ],
-  },
-
   work: {
     label: "01 / Proyek Terbaru",
-    title: "Proyek yang Baru Saya Kerjakan",
+    title: "Proyek-proyek terbaru saya",
     open: "Lihat Proyek",
     selected: "Proyek pilihan",
     liveDemo: "Demo langsung",
@@ -199,11 +177,11 @@ const id: typeof en = {
   contact: {
     label: "04 / Kontak",
     title:
-      "Terbuka untuk peluang di bidang software engineering. Mari bangun sesuatu yang bermakna bersama.",
+      "Terbuka untuk peluang di bidang software engineering. Mari bangun sesuatu yang bermakna bersama",
     resume: "CV (PDF)",
     subtitle:
       "Punya ide proyek, peluang kerja sama, atau sekadar ingin terhubung? Jangan ragu untuk menghubungi saya.",
-    elsewhere: "Temukan saya di",
+    elsewhere: "Temukan saya di platform lain",
     backToTop: "Kembali ke atas",
   },
 
@@ -211,7 +189,7 @@ const id: typeof en = {
     {
       company: "Afterschola",
       pos: "Robotics Team Intern",
-      waktu: "September 2025 - Desember 2025",
+      waktu: "Sep 2025 - Des 2025",
       desc: "Merancang 48 modul kurikulum robotika dan Python untuk siswa SD dan SMP, serta melatih 6-8 staf internal dalam dasar-dasar IoT.",
     },
     {
