@@ -252,9 +252,7 @@ const id: typeof en = {
     stack: "Teknologi",
     problem: "Masalah",
     architecture: "Arsitektur",
-    next: "Rencana Selanjutnya",
-    warning:
-      "Backend untuk proyek ini saat ini tidak dihosting, sehingga demo langsung tidak tersedia. Frontend masih dapat dilihat.",
+    next: "Rencana Selanjutnya"
   },
 };
 
