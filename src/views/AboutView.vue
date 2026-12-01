@@ -148,7 +148,7 @@ const vReveal: Directive<HTMLElement, number | undefined> = {
             v-reveal="350"
             class="text-xs leading-relaxed text-gray-600 space-grotesk-text"
           >
-            {{ t.project.warning }}
+            {{ project.warning }}
           </p>
         </section>
 
