@@ -15,7 +15,7 @@ const en = {
     eyebrow: "Hi, I'm Rafi Pasya",
     title: "Building web applications from frontend to backend",
     subtitle:
-      "Computer Engineering graduate (GPA 3.83) focused on full-stack web development. Experienced in building web applications using Vue.js, Python, and FastAPI, designing REST APIs, and working with SQL databases. I enjoy turning requirements into reliable, well-structured applications through practical problem-solving, debugging, and end-to-end development.",
+      "Computer Engineering graduate focused on full-stack web development. Experienced in building web applications using Vue.js, Python, and FastAPI, designing REST APIs, and working with SQL databases. I enjoy turning requirements into reliable, well-structured applications through practical problem-solving, debugging, and end-to-end development.",
     viewWork: "Projects",
     resume: "Download Resume",
   },
@@ -144,7 +144,7 @@ const id: typeof en = {
     eyebrow: "Halo, saya Rafi Pasya",
     title: "Membangun aplikasi web dari frontend hingga backend",
     subtitle:
-      "Lulusan Teknik Komputer (IPK 3,83) dengan fokus pada pengembangan aplikasi web full-stack. Berpengalaman membangun aplikasi menggunakan Vue.js, Python, dan FastAPI, mengembangkan REST API, serta mengelola database SQL. Saya senang menerjemahkan kebutuhan menjadi aplikasi yang terstruktur dan andal melalui pemecahan masalah, debugging, dan pengembangan end-to-end.",
+      "Lulusan Teknik Komputer dengan fokus pada pengembangan aplikasi web full-stack. Berpengalaman membangun aplikasi menggunakan Vue.js, Python, dan FastAPI, mengembangkan REST API, serta mengelola database SQL. Saya senang menerjemahkan kebutuhan menjadi aplikasi yang terstruktur dan andal melalui pemecahan masalah, debugging, dan pengembangan end-to-end.",
     viewWork: "Proyek Saya",
     resume: "Unduh CV",
   },
