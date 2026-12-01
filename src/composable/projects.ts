@@ -6,6 +6,7 @@ interface Project {
   image?: string;
   images?: string[];
   imageLabel: string;
+  warning?: string;
   video?: string;
   videos?: string[];
   slug: string;
