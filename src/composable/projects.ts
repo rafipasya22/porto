@@ -69,10 +69,8 @@ export const projects: Project[] = [
     imageLabel: "/Orphic.png",
     slug: "orphic",
     video: "/demo_orphic.mp4",
-    warning_en:
+    warning:
       "The backend for this project is currently not hosted, so the live demo is unavailable. The frontend is still viewable.",
-    warning_id:
-      "Backend untuk proyek ini saat ini tidak dihosting, sehingga demo langsung tidak tersedia. Frontend masih dapat dilihat.",
     problem:
       "AI music generators now produce tracks that can be hard to tell apart from human recordings, and there is no simple way for a listener, an artist or a platform to check where a track came from. Detectors also tend to work well only on the generators they were trained on, so they go stale as soon as a new generator appears. Orphic is built around that second issue: it is tested on generators that were not in the training data (82.5% out-of-domain accuracy, against 95.6% in-domain) to show how well the approach holds up.",
     timeline: {
