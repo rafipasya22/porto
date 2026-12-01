@@ -33,6 +33,8 @@ export const projectsId: Record<string, ProjectText> = {
     problem:
       "Generator musik AI sekarang menghasilkan lagu yang sulit dibedakan dari rekaman manusia, dan belum ada cara sederhana bagi pendengar, musisi, atau platform untuk memeriksa asal sebuah lagu. Detektor juga biasanya hanya bagus untuk generator yang dipakai saat training, jadi cepat usang begitu muncul generator baru. Orphic dibuat dengan masalah kedua itu sebagai fokus: model diuji pada generator yang tidak ada di data training (akurasi out-of-domain 82.5%, dibanding 95.6% in-domain) untuk melihat seberapa baik pendekatannya bertahan.",
     timeline: { start: "Februari 2026", end: "Juli 2026" },
+    warning:
+      "Backend untuk proyek ini saat ini tidak dihosting, sehingga demo langsung tidak tersedia. Frontend masih dapat dilihat.",
     improvements: [
       "Perkecil selisih akurasi in-domain (95.6%) dan out-of-domain (82.5%) dengan melatih model pada lebih banyak generator musik AI dan rekaman manusia yang lebih beragam.",
       "Kalibrasi skor kepercayaan dan tambahkan rentang 'tidak yakin' untuk mengurangi false positive.",
