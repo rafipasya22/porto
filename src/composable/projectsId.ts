@@ -2,6 +2,7 @@ interface ProjectText {
   overview: string;
   description: string;
   problem: string;
+  warning: string;
   timeline: { start: string; end: string };
   improvements: string[];
   architecture: { description: string };
