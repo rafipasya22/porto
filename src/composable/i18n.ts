@@ -124,9 +124,7 @@ const en = {
     stack: "Tech Stack",
     problem: "Problem",
     architecture: "Architecture",
-    next: "What Would I Do Next",
-    warning:
-      "The backend for this project is currently not hosted, so the live demo is unavailable. The frontend is still viewable.",
+    next: "What Would I Do Next"
   },
 };
 
